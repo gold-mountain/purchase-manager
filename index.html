@@ -8,9 +8,9 @@
 </head>
 <body>
   <header class="app-header">
-    <p class="app-kicker">개인용 1단계 프로토타입</p>
+    <p class="app-kicker">개인용 · 이 브라우저에 저장</p>
     <h1>구매 이력·계획 통합관리</h1>
-    <p class="app-lead">계획과 이력을 한곳에서 확인하고, 이번 달 지출 흐름을 가볍게 살펴봅니다.</p>
+    <p class="app-lead">살 물건을 계획으로 적어 두고, 사면 이력으로 옮깁니다. 기록은 이 기기에 남습니다.</p>
   </header>
 
   <nav class="tabs" role="tablist" aria-label="화면 전환">
@@ -22,114 +22,96 @@
   <main>
     <section class="panel is-active" role="tabpanel" id="panel-dashboard" aria-labelledby="tab-dashboard">
       <h2>통합 대시보드</h2>
-      <p class="panel-note">이번 달 요약입니다. 숫자는 아래 계획·이력 샘플을 기준으로 했습니다.</p>
-      <div class="table-wrap">
-        <table>
-          <caption class="sr-only">이번 달 구매 요약 3건</caption>
-          <thead>
-            <tr>
-              <th scope="col">항목</th>
-              <th scope="col">내용</th>
-              <th scope="col">상태</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td data-label="항목">이번 달 계획 합계</td>
-              <td data-label="내용">575,000원 · 3건</td>
-              <td data-label="상태"><span class="badge badge-wait">진행 예정</span></td>
-            </tr>
-            <tr>
-              <td data-label="항목">이번 달 지출 합계</td>
-              <td data-label="내용">139,900원 · 3건</td>
-              <td data-label="상태"><span class="badge badge-done">기록 완료</span></td>
-            </tr>
-            <tr>
-              <td data-label="항목">가장 가까운 구매</td>
-              <td data-label="내용">종합비타민 3개월분 · 12월 1일</td>
-              <td data-label="상태"><span class="badge badge-soon">곧 예정</span></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+      <p class="panel-note">계획과 이력이 바뀔 때마다 건수와 금액이 바로 다시 계산됩니다.</p>
+      <div class="summary-grid" id="dashboard-summary" aria-live="polite"></div>
     </section>
 
     <section class="panel" role="tabpanel" id="panel-plan" aria-labelledby="tab-plan" hidden>
       <h2>구매 계획</h2>
-      <p class="panel-note">아직 사지 않은 물건입니다. 날짜와 예산을 미리 적어 둡니다.</p>
-      <div class="table-wrap">
-        <table>
-          <caption class="sr-only">구매 계획 샘플 3건</caption>
-          <thead>
-            <tr>
-              <th scope="col">품목</th>
-              <th scope="col">예정일</th>
-              <th scope="col">예산</th>
-              <th scope="col">우선순위</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td data-label="품목">종합비타민 3개월분</td>
-              <td data-label="예정일">2026-12-01</td>
-              <td data-label="예산">45,000원</td>
-              <td data-label="우선순위"><span class="badge badge-soon">높음</span></td>
-            </tr>
-            <tr>
-              <td data-label="품목">겨울 울 코트</td>
-              <td data-label="예정일">2026-12-08</td>
-              <td data-label="예산">180,000원</td>
-              <td data-label="우선순위"><span class="badge badge-wait">보통</span></td>
-            </tr>
-            <tr>
-              <td data-label="품목">공기청정기</td>
-              <td data-label="예정일">2026-12-20</td>
-              <td data-label="예산">350,000원</td>
-              <td data-label="우선순위"><span class="badge badge-low">낮음</span></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+      <p class="panel-note">아직 사지 않은 물건입니다. 아래 양식에 적고 추가하세요.</p>
+      <p class="flash" id="plan-flash" hidden></p>
+      <form id="plan-form" class="entry-form">
+        <div class="form-grid">
+          <label class="field">품목명
+            <input name="name" type="text" required maxlength="80" autocomplete="off" placeholder="예: 겨울 장갑">
+          </label>
+          <label class="field">카테고리
+            <input name="category" type="text" list="category-options" maxlength="30" autocomplete="off" placeholder="예: 의류">
+          </label>
+          <label class="field">예상 금액
+            <input name="expectedAmount" type="number" inputmode="numeric" min="0" step="1" required placeholder="0">
+          </label>
+          <label class="field">구매 예정일
+            <input name="plannedDate" type="date" required>
+          </label>
+          <label class="field span-2">메모
+            <textarea name="memo" rows="2" maxlength="200" placeholder="살 곳이나 참고할 내용"></textarea>
+          </label>
+        </div>
+        <button class="btn btn-primary" type="submit">계획 추가</button>
+      </form>
+      <div id="plan-list"></div>
     </section>
 
     <section class="panel" role="tabpanel" id="panel-history" aria-labelledby="tab-history" hidden>
       <h2>구매 이력</h2>
-      <p class="panel-note">이미 구매한 물건입니다. 날짜, 금액, 구매처를 함께 봅니다.</p>
-      <div class="table-wrap">
-        <table>
-          <caption class="sr-only">구매 이력 샘플 3건</caption>
-          <thead>
-            <tr>
-              <th scope="col">품목</th>
-              <th scope="col">구매일</th>
-              <th scope="col">금액</th>
-              <th scope="col">구매처</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td data-label="품목">무선 이어폰</td>
-              <td data-label="구매일">2026-11-20</td>
-              <td data-label="금액">89,000원</td>
-              <td data-label="구매처">쿠팡</td>
-            </tr>
-            <tr>
-              <td data-label="품목">책상 조명</td>
-              <td data-label="구매일">2026-11-12</td>
-              <td data-label="금액">32,000원</td>
-              <td data-label="구매처">네이버쇼핑</td>
-            </tr>
-            <tr>
-              <td data-label="품목">생수 2박스</td>
-              <td data-label="구매일">2026-11-05</td>
-              <td data-label="금액">18,900원</td>
-              <td data-label="구매처">이마트</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+      <p class="panel-note">이미 산 물건입니다. 계획 없이 바로 산 것도 여기에 적을 수 있습니다.</p>
+      <p class="flash" id="history-flash" hidden></p>
+      <form id="history-form" class="entry-form">
+        <div class="form-grid">
+          <label class="field">품목명
+            <input name="name" type="text" required maxlength="80" autocomplete="off" placeholder="예: 생수">
+          </label>
+          <label class="field">카테고리
+            <input name="category" type="text" list="category-options" maxlength="30" autocomplete="off" placeholder="예: 식료품">
+          </label>
+          <label class="field">실제 금액
+            <input name="amount" type="number" inputmode="numeric" min="0" step="1" required placeholder="0">
+          </label>
+          <label class="field">구매일
+            <input name="purchasedDate" type="date" required>
+          </label>
+          <label class="field span-2">메모
+            <textarea name="memo" rows="2" maxlength="200" placeholder="구매처나 참고할 내용"></textarea>
+          </label>
+        </div>
+        <button class="btn btn-primary" type="submit">이력 추가</button>
+      </form>
+      <div id="history-list"></div>
     </section>
   </main>
+
+  <datalist id="category-options">
+    <option value="생활"></option>
+    <option value="식료품"></option>
+    <option value="의류"></option>
+    <option value="가전"></option>
+    <option value="건강"></option>
+    <option value="기타"></option>
+  </datalist>
+
+  <div class="modal" id="complete-modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="complete-title">
+      <h2 id="complete-title">구매 완료</h2>
+      <p class="modal-item" id="complete-item"></p>
+      <p class="panel-note" id="complete-hint"></p>
+      <form id="complete-form">
+        <div class="form-grid form-grid-single">
+          <label class="field">실제 구매 금액
+            <input id="complete-amount" name="amount" type="number" inputmode="numeric" min="0" step="1" required>
+          </label>
+          <label class="field">구매일
+            <input id="complete-date" name="date" type="date" required>
+          </label>
+        </div>
+        <p class="form-error" id="complete-error" hidden></p>
+        <div class="modal-actions">
+          <button class="btn btn-ghost" id="complete-cancel" type="button">취소</button>
+          <button class="btn btn-complete" type="submit">이력으로 옮기기</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>
