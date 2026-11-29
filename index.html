@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>구매 이력·계획 통합관리</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="app-header">
+    <p class="app-kicker">개인용 1단계 프로토타입</p>
+    <h1>구매 이력·계획 통합관리</h1>
+    <p class="app-lead">계획과 이력을 한곳에서 확인하고, 이번 달 지출 흐름을 가볍게 살펴봅니다.</p>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="화면 전환">
+    <button class="tab is-active" role="tab" id="tab-dashboard" aria-selected="true" aria-controls="panel-dashboard" type="button">통합 대시보드</button>
+    <button class="tab" role="tab" id="tab-plan" aria-selected="false" aria-controls="panel-plan" tabindex="-1" type="button">구매 계획</button>
+    <button class="tab" role="tab" id="tab-history" aria-selected="false" aria-controls="panel-history" tabindex="-1" type="button">구매 이력</button>
+  </nav>
+
+  <main>
+    <section class="panel is-active" role="tabpanel" id="panel-dashboard" aria-labelledby="tab-dashboard">
+      <h2>통합 대시보드</h2>
+      <p class="panel-note">이번 달 요약입니다. 숫자는 아래 계획·이력 샘플을 기준으로 했습니다.</p>
+      <div class="table-wrap">
+        <table>
+          <caption class="sr-only">이번 달 구매 요약 3건</caption>
+          <thead>
+            <tr>
+              <th scope="col">항목</th>
+              <th scope="col">내용</th>
+              <th scope="col">상태</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="항목">이번 달 계획 합계</td>
+              <td data-label="내용">575,000원 · 3건</td>
+              <td data-label="상태"><span class="badge badge-wait">진행 예정</span></td>
+            </tr>
+            <tr>
+              <td data-label="항목">이번 달 지출 합계</td>
+              <td data-label="내용">139,900원 · 3건</td>
+              <td data-label="상태"><span class="badge badge-done">기록 완료</span></td>
+            </tr>
+            <tr>
+              <td data-label="항목">가장 가까운 구매</td>
+              <td data-label="내용">종합비타민 3개월분 · 12월 1일</td>
+              <td data-label="상태"><span class="badge badge-soon">곧 예정</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" role="tabpanel" id="panel-plan" aria-labelledby="tab-plan" hidden>
+      <h2>구매 계획</h2>
+      <p class="panel-note">아직 사지 않은 물건입니다. 날짜와 예산을 미리 적어 둡니다.</p>
+      <div class="table-wrap">
+        <table>
+          <caption class="sr-only">구매 계획 샘플 3건</caption>
+          <thead>
+            <tr>
+              <th scope="col">품목</th>
+              <th scope="col">예정일</th>
+              <th scope="col">예산</th>
+              <th scope="col">우선순위</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="품목">종합비타민 3개월분</td>
+              <td data-label="예정일">2026-12-01</td>
+              <td data-label="예산">45,000원</td>
+              <td data-label="우선순위"><span class="badge badge-soon">높음</span></td>
+            </tr>
+            <tr>
+              <td data-label="품목">겨울 울 코트</td>
+              <td data-label="예정일">2026-12-08</td>
+              <td data-label="예산">180,000원</td>
+              <td data-label="우선순위"><span class="badge badge-wait">보통</span></td>
+            </tr>
+            <tr>
+              <td data-label="품목">공기청정기</td>
+              <td data-label="예정일">2026-12-20</td>
+              <td data-label="예산">350,000원</td>
+              <td data-label="우선순위"><span class="badge badge-low">낮음</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" role="tabpanel" id="panel-history" aria-labelledby="tab-history" hidden>
+      <h2>구매 이력</h2>
+      <p class="panel-note">이미 구매한 물건입니다. 날짜, 금액, 구매처를 함께 봅니다.</p>
+      <div class="table-wrap">
+        <table>
+          <caption class="sr-only">구매 이력 샘플 3건</caption>
+          <thead>
+            <tr>
+              <th scope="col">품목</th>
+              <th scope="col">구매일</th>
+              <th scope="col">금액</th>
+              <th scope="col">구매처</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="품목">무선 이어폰</td>
+              <td data-label="구매일">2026-11-20</td>
+              <td data-label="금액">89,000원</td>
+              <td data-label="구매처">쿠팡</td>
+            </tr>
+            <tr>
+              <td data-label="품목">책상 조명</td>
+              <td data-label="구매일">2026-11-12</td>
+              <td data-label="금액">32,000원</td>
+              <td data-label="구매처">네이버쇼핑</td>
+            </tr>
+            <tr>
+              <td data-label="품목">생수 2박스</td>
+              <td data-label="구매일">2026-11-05</td>
+              <td data-label="금액">18,900원</td>
+              <td data-label="구매처">이마트</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
