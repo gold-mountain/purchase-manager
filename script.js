@@ -167,18 +167,37 @@ function render() {
   const historyTotal = state.history.reduce((sum, item) => sum + Number(item.amount || 0), 0);
 
   dashboardSummary.innerHTML = `
-    <article class="summary-card">
-      <h3>구매 계획</h3>
-      <p class="summary-count">${state.plans.length}건</p>
-      <p class="summary-money">${formatMoney(planTotal)}</p>
-      <p class="summary-label">예상 금액 합계</p>
+    <div class="search-box" aria-label="검색">
+      <span>메모로나무 할인 검색!</span>
+      <b aria-hidden="true">⌕</b>
+    </div>
+    <article class="notice-card">
+      <div>
+        <strong>놓치면 아쉬운 최저 혜택!</strong>
+        <b>무료이용권 ~ 3만원 쿠폰</b>
+      </div>
+      <div class="coupon-badge">3만원<br><small>쿠폰</small></div>
     </article>
-    <article class="summary-card">
-      <h3>구매 이력</h3>
-      <p class="summary-count">${state.history.length}건</p>
-      <p class="summary-money">${formatMoney(historyTotal)}</p>
-      <p class="summary-label">실제 지출 합계</p>
-    </article>
+    <button class="event-button" type="button">지금 혜택 확인하기 <span>›</span></button>
+    <div class="category-strip" aria-label="빠른 메뉴">
+      <button type="button"><span>☕</span><b>카페/간식</b></button>
+      <button type="button"><span>🍱</span><b>분식</b></button>
+      <button type="button"><span>🍚</span><b>편의점</b></button>
+      <button type="button"><span>🍲</span><b>한식</b></button>
+      <button type="button"><span>🍔</span><b>패스트푸드</b></button>
+    </div>
+    <div class="summary-mini-grid">
+      <article class="summary-card">
+        <h3>구매 계획</h3>
+        <p class="summary-count">${state.plans.length}건</p>
+        <p class="summary-money">${formatMoney(planTotal)}</p>
+      </article>
+      <article class="summary-card">
+        <h3>구매 이력</h3>
+        <p class="summary-count">${state.history.length}건</p>
+        <p class="summary-money">${formatMoney(historyTotal)}</p>
+      </article>
+    </div>
   `;
 
   planList.innerHTML = state.plans.length
